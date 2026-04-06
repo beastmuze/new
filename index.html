@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Anushka 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Title */
+h1 {
+    margin-top: 120px;
+    color: white;
+    font-size: 2.7rem;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+/* Buttons */
+.btn {
+    padding: 14px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    margin: 20px;
+    position: absolute;
+    transition: all 0.25s ease;
+}
+
+/* YES button */
+#yes {
+    background: #00c853;
+    color: white;
+    left: 38%;
+    top: 55%;
+    box-shadow: 0 0 15px #00ff88;
+}
+
+#yes:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 25px #00ff88;
+}
+
+/* NO button */
+#no {
+    background: #ff1744;
+    color: white;
+    left: 55%;
+    top: 55%;
+    box-shadow: 0 0 15px #ff4d6d;
+}
+
+/* Result */
+#result {
+    display: none;
+    font-size: 2.2rem;
+    color: white;
+    margin-top: 150px;
+    animation: pop 1s ease forwards;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes pop {
+    0% {transform: scale(0); opacity: 0;}
+    100% {transform: scale(1); opacity: 1;}
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(100vh); opacity: 1;}
+    100% {transform: translateY(-10vh); opacity: 0;}
+}
+
+/* Sparkles */
+.sparkle {
+    position: absolute;
+    font-size: 14px;
+    color: #fff;
+    animation: sparkleAnim 2s linear forwards;
+}
+
+@keyframes sparkleAnim {
+    0% {opacity: 1; transform: scale(0.5);}
+    100% {opacity: 0; transform: scale(1.5);}
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="question">Anushka, will you be my girlfriend? 💖</h1>
+
+<button id="yes" class="btn">Yes 😍</button>
+<button id="no" class="btn">No 😜</button>
+
+<div id="result">
+    🎉 Yay Anushka! 🎉 <br>
+    You are now officially his girlfriend 💕✨
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="https://www.fesliyanstudios.com/play-mp3/387" type="audio/mpeg">
+</audio>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const music = document.getElementById("bgMusic");
+
+/* Move NO button */
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+/* YES click */
+yesBtn.addEventListener("click", () => {
+
+    music.play();
+
+    document.getElementById("question").style.display = "none";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+
+    const result = document.getElementById("result");
+    result.style.display = "block";
+
+    /* Hearts */
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.classList.add("heart");
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 25 + 15) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 4000);
+    }, 250);
+
+    /* Sparkles */
+    setInterval(() => {
+        const sparkle = document.createElement("div");
+        sparkle.innerHTML = "✨";
+        sparkle.classList.add("sparkle");
+
+        sparkle.style.left = Math.random() * 100 + "vw";
+        sparkle.style.top = Math.random() * 100 + "vh";
+
+        document.body.appendChild(sparkle);
+
+        setTimeout(() => sparkle.remove(), 2000);
+    }, 200);
+});
+</script>
+
+</body>
+</html>
